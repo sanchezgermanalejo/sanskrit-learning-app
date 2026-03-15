@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { useGameState } from '../context/GameState';
+import { playDevanagariAudio } from '../utils/audio';
 
 const QuizCard = ({ data, onNext, onPrev, language }) => {
     const [selectedAnswer, setSelectedAnswer] = useState(null);
@@ -53,12 +54,30 @@ const QuizCard = ({ data, onNext, onPrev, language }) => {
             }}>
                 <h2 style={{
                     color: 'var(--color-text-main)',
-                    marginBottom: '2rem',
+                    marginBottom: '1rem',
                     fontSize: '1.8rem',
                     textAlign: 'center'
                 }}>
                     {question}
                 </h2>
+
+                {data.type === 'listening_quiz' && (
+                    <div style={{ textAlign: 'center', marginBottom: '2rem' }}>
+                        <button 
+                            className="glass-panel" 
+                            onClick={() => playDevanagariAudio(data.targetSymbol)}
+                            style={{
+                                fontSize: '2rem',
+                                padding: '1rem 3rem',
+                                border: '2px solid var(--color-accent-gold)',
+                                cursor: 'pointer',
+                                background: 'rgba(255, 215, 0, 0.1)'
+                            }}
+                        >
+                            🔊 {lang === 'es' ? 'Reproducir' : 'Play'}
+                        </button>
+                    </div>
+                )}
 
                 <div style={{
                     display: 'grid',

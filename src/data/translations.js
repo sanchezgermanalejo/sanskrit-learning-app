@@ -13,8 +13,12 @@ export const translations = {
         loginTitle: "Welcome Back",
         loginSubtitle: "Enter your details to save your progress",
         emailPlaceholder: "you@email.com",
-        usernamePlaceholder: "Username",
-        loginButton: "Login / Sign Up",
+        usernamePlaceholder: "Username (for new users)",
+        passwordPlaceholder: "Password",
+        loginButton: "Log In",
+        signupButton: "Sign Up",
+        toggleToSignUp: "Need an account? Sign up",
+        toggleToLogin: "Already have an account? Log in",
         // Path
         pathTitle: "Your Path",
         pathSubtitle: "The journey to enlightenment",
@@ -26,7 +30,17 @@ export const translations = {
         complete: "Lesson Complete!",
         continue: "Continue",
         // Language
-        chooseLanguage: "Choose your language"
+        chooseLanguage: "Choose your language",
+        errors: {
+            USERNAME_REQUIRED: "Username required for new account",
+            USER_NOT_FOUND: "User not found",
+            WRONG_PASSWORD: "Incorrect password",
+            INVALID_EMAIL: "Please enter a valid email",
+            PASSWORD_TOO_SHORT: "Password must be at least 4 characters",
+            INVALID_CREDENTIAL: "Invalid email or password",
+            EMAIL_ALREADY_IN_USE: "Email is already registered",
+            WEAK_PASSWORD: "Password is too weak"
+        }
     },
     es: {
         // Landing
@@ -42,8 +56,12 @@ export const translations = {
         loginTitle: "Ingresar",
         loginSubtitle: "Ingresa tus datos para guardar tu progreso",
         emailPlaceholder: "tu@email.com",
-        usernamePlaceholder: "Nombre de usuario",
-        loginButton: "Ingresar / Registrarse",
+        usernamePlaceholder: "Nombre de usuario (para nuevos usuarios)",
+        passwordPlaceholder: "Contraseña",
+        loginButton: "Ingresar",
+        signupButton: "Registrarse",
+        toggleToSignUp: "¿No tienes una cuenta? Regístrate",
+        toggleToLogin: "¿Ya tienes cuenta? Inicia sesión",
         // Path
         pathTitle: "Tu Camino",
         pathSubtitle: "El viaje hacia la iluminación",
@@ -55,6 +73,16 @@ export const translations = {
         complete: "¡Lección Completada!",
         continue: "Continuar",
         // Language
-        chooseLanguage: "Elige tu idioma"
+        chooseLanguage: "Elige tu idioma",
+        errors: {
+            USERNAME_REQUIRED: "Nombre de usuario requerido para cuenta nueva",
+            USER_NOT_FOUND: "Usuario no encontrado",
+            WRONG_PASSWORD: "Contraseña incorrecta",
+            INVALID_EMAIL: "Por favor ingresa un correo válido",
+            PASSWORD_TOO_SHORT: "La contraseña debe tener al menos 4 caracteres",
+            INVALID_CREDENTIAL: "Correo o contraseña inválidos",
+            EMAIL_ALREADY_IN_USE: "El correo ya está registrado",
+            WEAK_PASSWORD: "La contraseña es muy débil"
+        }
     }
 };

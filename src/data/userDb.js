@@ -18,16 +18,16 @@ export const userDb = {
     },
 
     // Create or Update user
-    createUser: (email, username) => {
+    createUser: (email, username, password) => {
         const db = getDb();
         if (db[email]) {
-            // User exists, update username if provided specially
             return db[email];
         }
 
         const newUser = {
             email,
             username,
+            password, // NOTE: Stored in plain text for this local dev version
             xp: 0,
             hearts: 5,
             streak: 1,
@@ -39,6 +39,15 @@ export const userDb = {
         db[email] = newUser;
         saveDb(db);
         return newUser;
+    },
+
+    // Verify credentials
+    verifyUser: (email, password) => {
+        const db = getDb();
+        const user = db[email];
+        if (!user) return { success: false, error: 'USER_NOT_FOUND' };
+        if (user.password !== password) return { success: false, error: 'WRONG_PASSWORD' };
+        return { success: true, user };
     },
 
     // Save user progress

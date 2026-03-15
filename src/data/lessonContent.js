@@ -235,6 +235,21 @@ export const lessonContent = {
                 en: 'घ (gha) is the aspirated version of ग (ga).',
                 es: 'घ (gha) es la versión aspirada de ग (ga).'
             }
+        },
+        {
+            id: 'l3q4',
+            type: 'listening_quiz',
+            targetSymbol: 'आ',
+            question: {
+                en: 'Listen and select the correct symbol',
+                es: 'Escucha y selecciona el símbolo correcto'
+            },
+            options: ['अ', 'आ', 'इ', 'ई'],
+            correct: 1,
+            explanation: {
+                en: 'The audio said "ā" which corresponds to आ.',
+                es: 'El audio pronunció "ā", que corresponde a आ.'
+            }
         }
     ],
     4: [ // Level 4: Cerebrals & Dentals
@@ -368,6 +383,21 @@ export const lessonContent = {
             explanation: {
                 en: 'ई (ī) is the long version of इ (i).',
                 es: 'ई (ī) es la versión larga de इ (i).'
+            }
+        },
+        {
+            id: 'l5q6',
+            type: 'listening_quiz',
+            targetSymbol: 'घ',
+            question: {
+                en: 'Listen and match the sound',
+                es: 'Escucha e identifica el sonido'
+            },
+            options: ['क', 'ख', 'ग', 'घ'],
+            correct: 3,
+            explanation: {
+                en: 'The audio played "gha" (घ), which is the aspirated g.',
+                es: 'El audio reprodujo "gha" (घ), que es la g aspirada.'
             }
         }
     ]

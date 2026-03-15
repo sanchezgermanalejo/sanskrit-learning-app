@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { playDevanagariAudio } from '../utils/audio';
 
 const LessonCard = ({ data, onNext, onPrev, language }) => {
     const [isFlipped, setIsFlipped] = useState(false);
@@ -14,6 +15,11 @@ const LessonCard = ({ data, onNext, onPrev, language }) => {
     const description = typeof data.description === 'object'
         ? (data.description[lang] || data.description['en'])
         : data.description;
+
+    const handlePlayAudio = (e) => {
+        e.stopPropagation(); // Prevent card flip
+        playDevanagariAudio(data.symbol);
+    };
 
     return (
         <div className="container" style={{
@@ -62,6 +68,17 @@ const LessonCard = ({ data, onNext, onPrev, language }) => {
                         }}>
                             {data.symbol}
                         </div>
+                        <button 
+                            className="glass-panel" 
+                            onClick={handlePlayAudio} 
+                            style={{ 
+                                marginTop: '1rem', 
+                                padding: '10px 20px', 
+                                border: '1px solid var(--color-accent-gold)',
+                                cursor: 'pointer' 
+                            }}>
+                            🔊 {lang === 'es' ? 'Escuchar' : 'Listen'}
+                        </button>
                         <p style={{ marginTop: '2rem', color: 'var(--color-text-muted)' }}>Tap to reveal</p>
                     </div>
 
@@ -79,6 +96,19 @@ const LessonCard = ({ data, onNext, onPrev, language }) => {
                         background: 'rgba(45, 27, 78, 0.95)'
                     }}>
                         <h2 style={{ fontSize: '4rem', color: 'var(--color-accent-gold)' }}>{data.pronunciation}</h2>
+                        
+                        <button 
+                            className="glass-panel" 
+                            onClick={handlePlayAudio} 
+                            style={{ 
+                                marginTop: '1rem', 
+                                padding: '10px 20px', 
+                                border: '1px solid var(--color-accent-gold)',
+                                cursor: 'pointer' 
+                            }}>
+                            🔊 {lang === 'es' ? 'Escuchar' : 'Listen'}
+                        </button>
+
                         <p style={{ marginTop: '2rem', textAlign: 'center', padding: '0 1rem', color: 'var(--color-text-main)', fontSize: '1.2rem' }}>
                             {description}
                         </p>
